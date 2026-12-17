@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>MQTT Topic Lab · 主题匹配实验室</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header><strong>◉ MQTT / TOPIC LAB</strong>MQTT 3.1.1</header>
+    <h1>这条消息，能匹配吗？</h1>
+    <p>改一改订阅规则和发布主题，逐层查看结果。无需连接服务器。</p>
+    <div class="row" id="presets"></div>
+    <section>
+      <div class="row">
+        <label>订阅规则 · Filter<input id="filter" spellcheck="false" /></label
+        ><label>发布主题 · Topic<input id="topic" spellcheck="false" /></label>
+      </div>
+      <output id="result" aria-live="polite"></output
+      ><output id="steps"></output>
+    </section>
+    <p>
+      <strong>+</strong> 占一层，允许空层。<strong>#</strong>
+      只能独占最后一层，可匹配零层或更多层。大小写和空格都会影响结果。
+    </p>
+    <footer>
+      <a href="https://github.com/Fong315/mqtt-topic-lab">GitHub ↗</a
+      ><a
+        href="https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html"
+        >OASIS §4.7 ↗</a
+      >
+    </footer>
+  </main>
+  <script src="match.js"></script>
+  <script src="ui.js"></script>
+</html>
