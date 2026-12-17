@@ -8,7 +8,16 @@ function render() {
     (status === "invalid" ? "格式错误 · " : "") + reason;
   get("result").className = status === "match" ? "" : "bad";
   get("steps").replaceChildren();
-  for (const row of steps) {
+  // Avoid creating tens of thousands of DOM nodes for long valid filters.
+  const visible =
+    steps.length > 100 ? [...steps.slice(0, 99), steps.at(-1)] : steps;
+  for (const [index, row] of visible.entries()) {
+    if (index === 99 && steps.length > 100) {
+      const note = document.createElement("small");
+      note.textContent =
+        "中间省略 " + (steps.length - 100) + " 层，以下为最后一层";
+      get("steps").append(note);
+    }
     const el = document.createElement("article");
     row.forEach((value, i) => {
       const cell = document.createElement(i === 2 ? "small" : "code");

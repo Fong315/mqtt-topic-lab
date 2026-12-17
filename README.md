@@ -4,6 +4,8 @@
 
 An offline MQTT 3.1.1 topic filter playground. Compare a subscription with a published topic and inspect each level. No broker, account or dependencies required.
 
+[![单层通配符匹配演示](preview.png)](https://fong315.github.io/mqtt-topic-lab/)
+
 ## 为什么订阅后没收到数据？
 
 在页面输入订阅规则和实际发布主题。先看首个不匹配的层，逐个改动字符观察结果。
